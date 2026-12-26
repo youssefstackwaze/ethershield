@@ -1,0 +1,13 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  forge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - run: forge fmt --check
+      - run: forge test
+      - name: Les proprietes doivent echouer sur les contrats vulnerables
+        run: |
+          if FOUNDRY_PROFILE=before forge test; then exit 1; fi
